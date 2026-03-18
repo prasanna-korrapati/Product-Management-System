@@ -1,0 +1,59 @@
+﻿@model AspCoreMvcWithEntityFramework2.Models.Product
+
+@{
+    ViewData["Title"] = "Delete";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1 class="text-center text-primary">Deletion Of Product</h1>
+
+<div>
+    
+    <hr />
+    <div class="row d-flex justify-content-center">
+        <div class="col-md-4">
+            <div class="card ">
+                <div class="card-header bg-primary text-white">Delete Product</div>
+                <div class="card-body">
+                    <dl class="row">
+                        <img src="@Model.ProImage" width="150" height="150" />
+                        <br />
+                        <br />
+                        <dt class="mb-3">
+                            @Html.DisplayNameFor(model => model.ProImage)
+                        </dt>
+                        <dd class="mb-3">
+                            @Html.DisplayFor(model => model.ProImage)
+                        </dd>
+                        <dt class="mb-3">
+                            @Html.DisplayNameFor(model => model.ProName)
+                        </dt>
+                        <dd class="mb-3">
+                            @Html.DisplayFor(model => model.ProName)
+                        </dd>
+                        <dt class="mb-3">
+                            @Html.DisplayNameFor(model => model.ProPrice)
+                        </dt>
+                        <dd class="mb-3">
+                            @Html.DisplayFor(model => model.ProPrice)
+                        </dd>
+                        <dtclass ="mb-3">
+                            @Html.DisplayNameFor(model => model.ProQuantity)
+                        </dtclass>
+                        <dd class="mb-3">
+                            @Html.DisplayFor(model => model.ProQuantity)
+                        </dd>
+
+                    </dl>
+                    <form asp-action="Delete" class="d-flex justify-content-between">
+                        <input type="hidden" asp-for="ProId" />
+                        <input type="submit" value="Delete" class="btn btn-primary" />
+                        <a asp-action="Index" class="btn btn-primary text-white">Back to List</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    
+</div>

@@ -1,0 +1,65 @@
+﻿@model AspCoreMvcWithEntityFramework2.Models.Product
+
+@{
+    ViewData["Title"] = "Edit";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1 class="text-center text-primary">Edit Product Details</h1>
+
+
+<hr />
+<div class="row d-flex justify-content-center">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                Edit Product
+            </div>
+            <div class="card-body ">
+                <form asp-action="Edit">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <div class="text-center">
+                        <img src="@Model.ProImage" width="150" height="150" />
+                    </div>
+                    <br />
+                    <br />
+                    <div class="form-group mb-3 ">
+                        
+                        <label class="form-label fw-bold">Product Image Url</label>
+                        <input asp-for="ProImage"class="form-control "placeholder="ProductImageUrl"/>
+                        <span asp-validation-for="ProImage" class="text-danger"></span>
+                    </div>
+                    <input type="hidden" asp-for="ProId" />
+                    <div class="form-group mb-3">
+                        <label class="form-label fw-bold">Product Name</label>
+                        <input asp-for="ProName" class="form-control" placeholder="ProductName"/>
+                        <span asp-validation-for="ProName" class="text-danger"></span>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label class="form-label fw-bold">Product Price</label>
+                        <input asp-for="ProPrice" class="form-control"placeholder="ProductPrice" />
+                        <span asp-validation-for="ProPrice" class="text-danger"></span>
+                    </div>
+                    <div class="form-group mb-3 fw-bold">
+                        <label class="form-label">Product Quantity</label>
+                        <input asp-for="ProQuantity" class="form-control"placeholder="ProductQuantity" />
+                        <span asp-validation-for="ProQuantity" class="text-danger"></span>
+                    </div>
+                  
+                    <div class="form-group mb-3">
+                        <input type="submit" value="Save" class="btn btn-primary" />
+                        <div class="btn btn-primary justify-content-between float-end">
+                            <a asp-action="Index" class="text-decoration-none text-white">Back to List</a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

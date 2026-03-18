@@ -1,0 +1,76 @@
+﻿@model IEnumerable<AspCoreMvcWithEntityFramework2.Models.Product>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1 class="text-center text-primary">Product List</h1>
+<form method="get" asp-action="Index" class="d-flex mb-3">
+    <input type="text" name="searchString"
+           value="@Context.Request.Query["searchString"]"
+           class="form-control me-2"
+           placeholder="Search by product name..." />
+
+    <button type="submit" class="btn btn-primary">
+        <i class="bi bi-search"></i> Search
+    </button>
+</form>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">
+        <i class="bi bi-plus-circle"></i> Add Product
+    </a>
+</p>
+<p class="text-muted">Manage your products here</p>
+@if(Model.Count()>0)
+{
+    <table class="table table-bordered table-hover text-center">
+        <thead class="bg-primary text-white ">
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.ProName)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.ProPrice)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.ProQuantity)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.ProImage)
+                </th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.ProName)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.ProPrice)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.ProQuantity)
+                    </td>
+                    <td>
+                        <img src="@item.ProImage" width="80" height="80" />
+                    </td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.ProId"><i class="bi bi-pencil-square fs-2 me-3"></i></a> |
+                        <a asp-action="Details" asp-route-id="@item.ProId"><i class="bi bi-eye fs-2 me-3"></i></a> |
+                        <a asp-action="Delete" asp-route-id="@item.ProId"><i class="bi bi-trash fs-2 me-3"></i></a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+}
+else
+{
+    <h4 class="text-danger text-center">No products found</h4>
+}

@@ -1,0 +1,57 @@
+﻿@model AspCoreMvcWithEntityFramework2.Models.Product
+
+@{
+    ViewData["Title"] = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1 class="text-center text-primary">Product Details</h1>
+
+<div>
+    
+    <hr />
+    <div class="row d-flex justify-content-center">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header bg-primary text-white"> Product Details</div>
+                <div class="card-body">
+                    <dl class="row">
+                        <img src="@Model.ProImage" width="150" height="150" />
+                        <br />
+                        <br />
+                        <dt class="mb-3">
+                            @Html.DisplayNameFor(model => model.ProImage)
+                        </dt>
+                        <dd class="mb-3" >                           
+                            @Html.DisplayFor(Model=>Model.ProImage)
+                        </dd>
+                        <dt class="mb-3">
+                            @Html.DisplayNameFor(model => model.ProName)
+                        </dt>
+                        <dd class ="mb-3">
+                            @Html.DisplayFor(model => model.ProName)
+                        </dd>
+                        <dt class="mb-3">
+                            @Html.DisplayNameFor(model => model.ProPrice)
+                        </dt>
+                        <dd class="mb-3">
+                            @Html.DisplayFor(model => model.ProPrice)
+                        </dd>
+                        <dt class="mb-3">
+                            @Html.DisplayNameFor(model => model.ProQuantity)
+                        </dt>
+                        <dd class="mb-3">
+                            @Html.DisplayFor(model => model.ProQuantity)
+                        </dd>
+
+                    </dl>
+                    <div class="d-flex justify-content-between">
+                        <a asp-action="Edit" asp-route-id="@Model?.ProId" class="btn btn-primary">Edit</a>
+                        <a asp-action="Index" class="btn btn-primary">Back to List</a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
